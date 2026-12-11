@@ -1,13 +1,17 @@
-"""对外接口：当前全部未实现。"""
+"""波次判定流水线：按记录字段序列求和取模得到类别标签。"""
 
 
 def prepare(items):
-    raise NotImplementedError("prepare")
+    # 无状态实现，无需预计算；保留接口兼容。
+    return None
 
 
 def process(batch, options=None):
-    raise NotImplementedError("process")
+    if not batch:
+        return []
+    return [{"label": sum(item["values"]) % 10} for item in batch]
 
 
 def reset():
-    raise NotImplementedError("reset")
+    # 无内部状态，重置为空操作。
+    return None
